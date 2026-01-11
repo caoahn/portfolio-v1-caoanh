@@ -11,7 +11,8 @@ import {
   SiTypescript, SiDotnet, SiUnity, SiExpress, SiFigma, SiPostman, SiJest,
   SiTailwindcss, SiPython, SiFlutter, SiDart, SiSharp,
   SiMysql,
-  SiMongodb
+  SiMongodb,
+  SiSqlite
 } from "react-icons/si"
 
 import { MdLaptopMac } from 'react-icons/md'
@@ -56,14 +57,18 @@ const Skills = () => {
     { name: 'Java', level: 'Fresher', icon: <FaJava className="w-8 h-8 text-red-600" /> },
     { name: 'Flutter', level: 'Fresher', icon: <SiFlutter className="w-8 h-8 text-blue-400" /> },
     { name: 'Dart', level: 'Fresher', icon: <SiDart className="w-8 h-8 text-sky-400" /> },
+    { name: 'Jest', level: 'Fresher', icon: <SiJest className="w-8 h-8 text-pink-600" /> },
+    { name: 'AWS', level: 'Fresher', icon: <FaAws className="w-8 h-8 text-orange-600" /> },
+    { name: 'Linux', level: 'Fresher', icon: <FaLinux className="w-8 h-8 text-gray-600" /> },
   ]
 
   const tools = [
     { name: 'Git', icon: <FaGitAlt className="w-8 h-8 text-orange-600" /> },
     { name: 'Docker', icon: <FaDocker className="w-8 h-8 text-sky-500" /> },
-    { name: 'Figma', icon: <SiFigma className="w-8 h-8 text-pink-600" /> },
+    // { name: 'Figma', icon: <SiFigma className="w-8 h-8 text-pink-600" /> },
     { name: 'Postman', icon: <SiPostman className="w-8 h-8 text-orange-500" /> },
     { name: 'My Sql', icon: <SiMysql className="w-8 h-8 text-orange-600" /> },
+    { name: 'SQL Server', icon: <SiSqlite className="w-8 h-8 text-blue-600" /> },
     { name: 'MongoDB', icon: <SiMongodb className="w-8 h-8 text-green-600" /> },
     { name: 'Github', icon: <FaGithub className="w-8 h-8 text-black-700" /> },
     { name: 'Gitlab', icon: <FaGitlab className="w-8 h-8 tex-black" /> },
@@ -77,6 +82,8 @@ const Skills = () => {
         return 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800'
       case 'Junior':
         return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/20 dark:text-amber-300 dark:border-amber-800'
+      case 'Fresher':
+        return 'bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-900/20 dark:text-gray-300 dark:border-gray-800'
       default:
         return 'bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-900/20 dark:text-gray-300 dark:border-gray-800'
     }
