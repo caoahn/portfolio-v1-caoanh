@@ -10,6 +10,7 @@ Portfolio này được xây dựng để thể hiện:
 - Các dự án nổi bật mình đã thực hiện
 - Quá trình học tập và làm việc
 - Các liên hệ, CV, và chứng chỉ
+- CI/CD with n8n
 
 Giao diện được thiết kế hiện đại, responsive, tối ưu trải nghiệm người dùng trên nhiều thiết bị.
 
