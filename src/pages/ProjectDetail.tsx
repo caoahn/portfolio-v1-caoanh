@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { useEffect } from 'react'
+import ProjectImage from '@/components/ProjectImage'
 
 const ProjectDetail = () => {
   const { projectId } = useParams()
@@ -165,6 +166,33 @@ const ProjectDetail = () => {
         "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&crop=entropy&auto=format",
         "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&crop=entropy&auto=format"
       ]
+    },
+    'Jankara-karaoke': {
+      title: "Jankara-karaoke",
+      description: "Web management system for karaoke in Japan.",
+      longDescription: "Jankara-karaoke is a web management system for karaoke operations in Japan. The project involved API design and development, unit test support, bug fixing, interface improvements, and reading or updating customer documentation when needed.",
+      tech: ["TypeScript", "Tailwind CSS", "NextJS", "Hono", "PostgresSQL"],
+      github: "https://github.com/...",
+      live: "https://...",
+      image: "",
+      duration: "6 months",
+      team: "10 man/ 1 month",
+      status: "Completed",
+      features: [
+        "Participate in writing unit tests",
+        "Build and design APIs",
+        "Support bug fixing and improvements",
+        "Read and edit customer documentation if needed",
+        "Support system interface design"
+      ],
+      challenges: [
+        "Language barrier"
+      ],
+      gallery: [
+        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&crop=entropy&auto=format",
+        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&crop=entropy&auto=format",
+        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&crop=entropy&auto=format"
+      ]
     }
   }
 
@@ -243,11 +271,11 @@ const ProjectDetail = () => {
                 </Button>
               </div>
             </div>
-            <div className="aspect-video overflow-hidden rounded-lg">
-              <img
+            <div className="aspect-video rounded-lg">
+              <ProjectImage
                 src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover"
+                className="aspect-video rounded-lg"
               />
             </div>
           </div>

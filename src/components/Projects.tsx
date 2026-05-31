@@ -3,6 +3,7 @@ import { ExternalLink, Github, Eye } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useNavigate } from 'react-router-dom'
+import ProjectImage from '@/components/ProjectImage'
 
 const Projects = () => {
   const [isVisible, setIsVisible] = useState(false)
@@ -71,6 +72,15 @@ const Projects = () => {
       github: "https://github.com",
       live: "https://example.com",
       image: "./img/sc2.png"
+    },
+    {
+      id: "Jankara-karaoke",
+      title: "Jankara-karaoke",
+      description: "Web management system for karaoke in Japan.",
+      tech: ["TypeScript", "Tailwind CSS", "NextJS", "Hono", "PostgresSQL"],
+      github: "https://github.com/...",
+      live: "https://...",
+      image: ""
     }
   ]
 
@@ -98,11 +108,12 @@ const Projects = () => {
                   }`}
                 style={{ transitionDelay: `${index * 200}ms` }}
               >
-                <div className="aspect-video overflow-hidden">
-                  <img
+                <div className="aspect-video">
+                  <ProjectImage
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="aspect-video"
+                    imageClassName="group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <CardContent className="p-6">

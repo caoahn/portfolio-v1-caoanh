@@ -11,7 +11,8 @@ import {
   SiTypescript, SiDotnet, SiUnity, SiExpress, SiFigma, SiPostman, SiJest,
   SiTailwindcss, SiPython, SiFlutter, SiDart, SiSharp,
   SiMysql,
-  SiMongodb
+  SiMongodb,
+  SiPostgresql
 } from "react-icons/si"
 
 import { MdLaptopMac } from 'react-icons/md'
@@ -64,6 +65,7 @@ const Skills = () => {
     { name: 'Figma', icon: <SiFigma className="w-8 h-8 text-pink-600" /> },
     { name: 'Postman', icon: <SiPostman className="w-8 h-8 text-orange-500" /> },
     { name: 'My Sql', icon: <SiMysql className="w-8 h-8 text-orange-600" /> },
+    { name: 'PostgreSQL', icon: <SiPostgresql className="w-8 h-8 text-blue-700" /> },
     { name: 'MongoDB', icon: <SiMongodb className="w-8 h-8 text-green-600" /> },
     { name: 'Github', icon: <FaGithub className="w-8 h-8 text-black-700" /> },
     { name: 'Gitlab', icon: <FaGitlab className="w-8 h-8 tex-black" /> },
