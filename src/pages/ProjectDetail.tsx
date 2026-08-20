@@ -167,31 +167,44 @@ const ProjectDetail = () => {
         "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&crop=entropy&auto=format"
       ]
     },
-    'Jankara-karaoke': {
-      title: "Jankara-karaoke",
-      description: "Web management system for karaoke in Japan.",
-      longDescription: "Jankara-karaoke is a web management system for karaoke operations in Japan. The project involved API design and development, unit test support, bug fixing, interface improvements, and reading or updating customer documentation when needed.",
-      tech: ["TypeScript", "Tailwind CSS", "NextJS", "Hono", "PostgresSQL"],
-      github: "https://github.com/...",
-      live: "https://...",
+    'karaoke-system': {
+      title: "Karaoke System",
+      description: "A management system for a Japanese karaoke chain.",
+      longDescription: "A management system developed for a Japanese karaoke chain, supporting core business operations such as room reservations, payments, store management, and other operational workflows across multiple karaoke locations.",
+      tech: ["TypeScript", "Next.js", "Hono", "Prisma", "PostgreSQL", "REST API", "Git"],
       image: "",
-      duration: "6 months",
-      team: "10 man/ 1 month",
+      duration: "08/2025 - 04/2026",
+      role: "Software Developer",
       status: "Completed",
+      contentLabel: "Responsibilities",
       features: [
-        "Participate in writing unit tests",
-        "Build and design APIs",
-        "Support bug fixing and improvements",
-        "Read and edit customer documentation if needed",
-        "Support system interface design"
-      ],
-      challenges: [
-        "Language barrier"
-      ],
-      gallery: [
-        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&crop=entropy&auto=format",
-        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&crop=entropy&auto=format",
-        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&crop=entropy&auto=format"
+        "Worked directly with the Japanese client to understand requirements and implement requested features.",
+        "Developed and maintained backend APIs based on business requirements.",
+        "Implemented and updated business logic for reservation, payment, and store management workflows.",
+        "Wrote unit tests to verify functionality and improve code reliability.",
+        "Participated in regular meetings with the client and development team to discuss requirements, progress, and technical issues.",
+        "Investigated and fixed bugs across both frontend and backend systems.",
+        "Collaborated with other developers to maintain and improve existing features."
+      ]
+    },
+    'car-transport-management-system': {
+      title: "Car Transport Management System",
+      description: "A transportation management system supporting vehicle delivery operations.",
+      longDescription: "A transportation management system designed to support vehicle delivery operations, including transport order management, planning, driver assignment, vehicle tracking, and delivery workflows.",
+      tech: ["ReactJS", "C#", "ASP.NET Core", "Entity Framework Core", "MySQL", "REST API", "Git", "GitLab", "Docker"],
+      image: "",
+      duration: "06/2026 - 08/2026",
+      role: "Full-stack Developer",
+      team: "6 members",
+      contentLabel: "Responsibilities",
+      features: [
+        "Developed and maintained backend APIs and business logic using ASP.NET Core and Entity Framework Core.",
+        "Designed and managed MySQL database structures, relationships, indexes, and migrations.",
+        "Developed and integrated frontend features with backend services.",
+        "Implemented transport order, planning, driver assignment, and delivery workflow features.",
+        "Collaborated with BA, QA, and other developers to analyze requirements and resolve issues.",
+        "Investigated and fixed application bugs, database issues, and concurrency-related problems.",
+        "Participated in code review, version control, and deployment using Git/GitLab."
       ]
     }
   }
@@ -246,30 +259,32 @@ const ProjectDetail = () => {
                   </Badge>
                 ))}
               </div>
-              <div className="flex gap-4">
-                <Button asChild>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2"
-                  >
-                    <Github size={16} />
-                    View Code
-                  </a>
-                </Button>
-                <Button asChild variant="outline">
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2"
-                  >
-                    <ExternalLink size={16} />
-                    Live Demo
-                  </a>
-                </Button>
-              </div>
+              {(project.github || project.live) && (
+                <div className="flex gap-4">
+                  {project.github && <Button asChild>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2"
+                    >
+                      <Github size={16} />
+                      View Code
+                    </a>
+                  </Button>}
+                  {project.live && <Button asChild variant="outline">
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2"
+                    >
+                      <ExternalLink size={16} />
+                      Live Demo
+                    </a>
+                  </Button>}
+                </div>
+              )}
             </div>
             <div className="aspect-video rounded-lg">
               <ProjectImage
@@ -283,6 +298,15 @@ const ProjectDetail = () => {
 
         {/* Project Details */}
         <div className="grid lg:grid-cols-3 gap-8 mb-12">
+          {"role" in project && <Card>
+            <CardContent className="p-6">
+              <div className="flex items-center gap-2 mb-2">
+                <Code className="h-5 w-5 text-primary" />
+                <h3 className="font-semibold">Role</h3>
+              </div>
+              <p className="text-muted-foreground">{project.role}</p>
+            </CardContent>
+          </Card>}
           <Card>
             <CardContent className="p-6">
               <div className="flex items-center gap-2 mb-2">
@@ -292,7 +316,7 @@ const ProjectDetail = () => {
               <p className="text-muted-foreground">{project.duration}</p>
             </CardContent>
           </Card>
-          <Card>
+          {"team" in project && <Card>
             <CardContent className="p-6">
               <div className="flex items-center gap-2 mb-2">
                 <Users className="h-5 w-5 text-primary" />
@@ -300,8 +324,8 @@ const ProjectDetail = () => {
               </div>
               <p className="text-muted-foreground">{project.team}</p>
             </CardContent>
-          </Card>
-          <Card>
+          </Card>}
+          {"status" in project && <Card>
             <CardContent className="p-6">
               <div className="flex items-center gap-2 mb-2">
                 <Code className="h-5 w-5 text-primary" />
@@ -309,7 +333,7 @@ const ProjectDetail = () => {
               </div>
               <p className="text-muted-foreground">{project.status}</p>
             </CardContent>
-          </Card>
+          </Card>}
         </div>
 
         {/* Overview */}
@@ -323,10 +347,12 @@ const ProjectDetail = () => {
         </Card>
 
         {/* Features & Challenges */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-12">
+        <div className={`grid gap-8 mb-12 ${"challenges" in project ? 'lg:grid-cols-2' : ''}`}>
           <Card>
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-6">Key Features</h2>
+              <h2 className="text-2xl font-bold mb-6">
+                {"contentLabel" in project ? project.contentLabel : "Key Features"}
+              </h2>
               <ul className="space-y-3">
                 {project.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-3">
@@ -337,7 +363,7 @@ const ProjectDetail = () => {
               </ul>
             </CardContent>
           </Card>
-          <Card>
+          {"challenges" in project && <Card>
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-6">Challenges Solved</h2>
               <ul className="space-y-3">
@@ -349,7 +375,7 @@ const ProjectDetail = () => {
                 ))}
               </ul>
             </CardContent>
-          </Card>
+          </Card>}
         </div>
 
         {/* Gallery */}

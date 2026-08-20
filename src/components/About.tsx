@@ -52,7 +52,7 @@ const About = () => {
             <div className="space-y-6 text-muted-foreground leading-relaxed">
               <p>
                 Hi, I’m Cao Tuan Anh — born in 2004, a software developer from Ha Noi
-                and currently a Information Technology student at PTIT. With 1 year of
+                and currently a Information Technology student at PTIT. With 2 years of
                 experience in software development, I view programming not just
                 as a profession but also as an art that blends logic with creativity.
               </p>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { ExternalLink, Github, Eye } from 'lucide-react'
+import { Github, Eye } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useNavigate } from 'react-router-dom'
@@ -74,12 +74,17 @@ const Projects = () => {
       image: "./img/sc2.png"
     },
     {
-      id: "Jankara-karaoke",
-      title: "Jankara-karaoke",
-      description: "Web management system for karaoke in Japan.",
-      tech: ["TypeScript", "Tailwind CSS", "NextJS", "Hono", "PostgresSQL"],
-      github: "https://github.com/...",
-      live: "https://...",
+      id: "karaoke-system",
+      title: "Karaoke System",
+      description: "A management system for a Japanese karaoke chain, supporting reservations, payments, store management, and multi-location operations.",
+      tech: ["TypeScript", "Next.js", "Hono", "Prisma", "PostgreSQL", "REST API", "Git"],
+      image: ""
+    },
+    {
+      id: "car-transport-management-system",
+      title: "Car Transport Management System",
+      description: "A transportation management system for transport orders, planning, driver assignment, vehicle tracking, and delivery workflows.",
+      tech: ["ReactJS", "C#", "ASP.NET Core", "Entity Framework Core", "MySQL", "REST API", "Git", "GitLab", "Docker"],
       image: ""
     }
   ]
@@ -142,22 +147,24 @@ const Projects = () => {
                       <Eye size={16} className="mr-2" />
                       View Details
                     </Button>
-                    <Button
-                      asChild
-                      variant="outline"
-                      size="sm"
-                      className="flex-1"
-                    >
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2"
+                    {project.github && (
+                      <Button
+                        asChild
+                        variant="outline"
+                        size="sm"
+                        className="flex-1"
                       >
-                        <Github size={16} />
-                        Code
-                      </a>
-                    </Button>
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2"
+                        >
+                          <Github size={16} />
+                          Code
+                        </a>
+                      </Button>
+                    )}
                   </div>
                 </CardContent>
               </Card>
