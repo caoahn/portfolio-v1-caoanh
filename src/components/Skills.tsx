@@ -57,6 +57,9 @@ const Skills = () => {
     { name: 'Java', level: 'Fresher', icon: <FaJava className="w-8 h-8 text-red-600" /> },
     { name: 'Flutter', level: 'Fresher', icon: <SiFlutter className="w-8 h-8 text-blue-400" /> },
     { name: 'Dart', level: 'Fresher', icon: <SiDart className="w-8 h-8 text-sky-400" /> },
+    { name: 'Jest', level: 'Fresher', icon: <SiJest className="w-8 h-8 text-pink-600" /> },
+    { name: 'AWS', level: 'Fresher', icon: <FaAws className="w-8 h-8 text-orange-500" /> },
+    { name: 'Linux', level: 'Fresher', icon: <FaLinux className="w-8 h-8 text-gray-600" /> },
   ]
 
   const tools = [
